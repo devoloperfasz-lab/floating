@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ekstrak proyek
+        run: unzip -q FloatingWindowApp.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,8 +19,9 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Build debug APK
+        working-directory: FloatingWindowApp
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: FloatingWindowApp/app/build/outputs/apk/debug/app-debug.apk
